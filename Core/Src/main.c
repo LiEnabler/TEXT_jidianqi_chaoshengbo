@@ -88,7 +88,7 @@ int main(void)
   /* MCU Configuration--------------------------------------------------------*/
 
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
-  HAL_Init();
+   HAL_Init();
 
   /* USER CODE BEGIN Init */
 
@@ -131,26 +131,26 @@ int main(void)
         printf("Height: %d cm, Strength: %d\r\n", frame.distance_cm, frame.strength);
 
         /* --- Relay control based on height thresholds --- */
-        /*  Relays are HIGH-trigger: SET(HIGH)=ON, RESET(LOW)=OFF */
+        /*  Relays are LOW-trigger: RESET(LOW)=ON, SET(HIGH)=OFF */
 
         /* Relay1 (PA5): ON when height is BELOW lower threshold */
         if (frame.distance_cm < HEIGHT_THRESHOLD_LOW)
         {
-            HAL_GPIO_WritePin(RELAY1_GPIO_Port, RELAY1_Pin, GPIO_PIN_SET);    /* HIGH = ON */
+            HAL_GPIO_WritePin(RELAY1_GPIO_Port, RELAY1_Pin, GPIO_PIN_RESET);  /* LOW = ON */
         }
         else
         {
-            HAL_GPIO_WritePin(RELAY1_GPIO_Port, RELAY1_Pin, GPIO_PIN_RESET);  /* LOW = OFF */
+            HAL_GPIO_WritePin(RELAY1_GPIO_Port, RELAY1_Pin, GPIO_PIN_SET);    /* HIGH = OFF */
         }
 
         /* Relay2 (PA6): ON when height is ABOVE upper threshold */
         if (frame.distance_cm > HEIGHT_THRESHOLD_HIGH)
         {
-            HAL_GPIO_WritePin(RELAY2_GPIO_Port, RELAY2_Pin, GPIO_PIN_SET);    /* HIGH = ON */
+            HAL_GPIO_WritePin(RELAY2_GPIO_Port, RELAY2_Pin, GPIO_PIN_RESET);  /* LOW = ON */
         }
         else
         {
-            HAL_GPIO_WritePin(RELAY2_GPIO_Port, RELAY2_Pin, GPIO_PIN_RESET);  /* LOW = OFF */
+            HAL_GPIO_WritePin(RELAY2_GPIO_Port, RELAY2_Pin, GPIO_PIN_SET);    /* HIGH = OFF */
         }
     }
 
